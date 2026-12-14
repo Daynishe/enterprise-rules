@@ -20,13 +20,21 @@ class LoginForm extends Model
         ];
     }
 
+    public function attributeLabels()
+    {
+        return [
+            'email' => 'Электронная почта',
+            'password' => 'Пароль',
+        ];
+    }
+
     public function validatePassword($attribute)
     {
         if (!$this->hasErrors()) {
             $user = $this->getUser();
 
             if (!$user || !Yii::$app->security->validatePassword($this->password, $user->password)) {
-                $this->addError($attribute, 'Неверный email или пароль.');
+                $this->addError($attribute, 'Неверная электронная почта или пароль.');
             }
         }
     }

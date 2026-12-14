@@ -6,6 +6,8 @@ use Yii;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\AccessControl;
+use yii\db\Query;
+use yii\db\IntegrityException;
 use app\models\Category;
 
 class CategoryController extends Controller
@@ -20,7 +22,8 @@ class CategoryController extends Controller
                         'allow' => true,
                         'roles' => ['@'],
                         'matchCallback' => function () {
-                            return Yii::$app->user->identity->role === 'admin';
+                            return Yii::$app->user->identity !== null
+                                && Yii::$app->user->identity->role === 'admin';
                         },
                     ],
                 ],
@@ -28,6 +31,7 @@ class CategoryController extends Controller
                     if (Yii::$app->user->isGuest) {
                         return Yii::$app->response->redirect(['site/login']);
                     }
+
                     throw new \yii\web\ForbiddenHttpException('Недостаточно прав для выполнения действия.');
                 },
             ],
@@ -64,8 +68,31 @@ class CategoryController extends Controller
     public function actionDelete($id)
     {
         if (Yii::$app->request->isPost) {
-            $this->findModel($id)->delete();
-            Yii::$app->session->setFlash('success', 'Категория удалена.');
+            $model = $this->findModel($id);
+
+            $hasRules = (new Query())
+                ->from('{{%rules}}')
+                ->where(['category_id' => $id])
+                ->exists();
+
+            if ($hasRules) {
+                Yii::$app->session->setFlash(
+                    'error',
+                    'Невозможно удалить категорию, пока к ней привязаны правила. Сначала перенесите правила в другую категорию.'
+                );
+
+                return $this->redirect(['index']);
+            }
+
+            try {
+                $model->delete();
+                Yii::$app->session->setFlash('success', 'Категория удалена.');
+            } catch (IntegrityException $e) {
+                Yii::$app->session->setFlash(
+                    'error',
+                    'Не удалось удалить категорию. Сначала перенесите связанные правила в другую категорию.'
+                );
+            }
         }
 
         return $this->redirect(['index']);

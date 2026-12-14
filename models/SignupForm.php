@@ -24,6 +24,16 @@ class SignupForm extends Model
         ];
     }
 
+    public function attributeLabels()
+    {
+        return [
+            'name' => 'Имя',
+            'email' => 'Электронная почта',
+            'password' => 'Пароль',
+            'role' => 'Роль',
+        ];
+    }
+
     public function signup()
     {
         if (!$this->validate()) {

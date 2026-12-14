@@ -18,6 +18,14 @@ class RuleSearch extends Model
         ];
     }
 
+    public function attributeLabels()
+    {
+        return [
+            'title' => 'Название правила',
+            'category_id' => 'Категория',
+        ];
+    }
+
     public function search($params)
     {
         $query = Rule::find()->joinWith('category')->orderBy(['rules.created_at' => SORT_DESC]);

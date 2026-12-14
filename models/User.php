@@ -15,11 +15,22 @@ class User extends ActiveRecord implements IdentityInterface
     public function rules()
     {
         return [
-            [['name', 'email', 'password', 'role'], 'required'],
+            [['name', 'email', 'password', 'role'], 'required', 'message' => 'Заполните это поле'],
             [['name', 'email'], 'string', 'max' => 255],
-            ['email', 'email'],
-            ['email', 'unique'],
+            ['email', 'email', 'message' => 'Введите корректный адрес электронной почты'],
+            ['email', 'unique', 'message' => 'Пользователь с таким адресом уже существует'],
             ['role', 'in', 'range' => ['employee', 'admin']],
+        ];
+    }
+
+    public function attributeLabels()
+    {
+        return [
+            'id' => 'ID',
+            'name' => 'Имя',
+            'email' => 'Электронная почта',
+            'password' => 'Пароль',
+            'role' => 'Роль',
         ];
     }
 

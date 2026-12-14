@@ -14,9 +14,17 @@ class Category extends ActiveRecord
     public function rules()
     {
         return [
-            [['name'], 'required'],
+            [['name'], 'required', 'message' => 'Введите название категории'],
             [['name'], 'string', 'max' => 150],
-            ['name', 'unique'],
+            ['name', 'unique', 'message' => 'Такая категория уже существует'],
+        ];
+    }
+
+    public function attributeLabels()
+    {
+        return [
+            'id' => 'ID',
+            'name' => 'Название категории',
         ];
     }
 

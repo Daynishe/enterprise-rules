@@ -1,3 +1,4 @@
+
 <?php
 
 use yii\helpers\Html;
@@ -17,12 +18,22 @@ $this->beginPage();
 </head>
 <body>
 <?php $this->beginBody() ?>
+
 <nav class="navbar navbar-expand-lg navbar-dark topbar">
     <div class="container">
         <a class="navbar-brand fw-semibold" href="<?= Url::to(['rule/index']) ?>">Enterprise Rules</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+
+        <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNav"
+                aria-controls="mainNav"
+                aria-expanded="false"
+                aria-label="Открыть меню">
             <span class="navbar-toggler-icon"></span>
         </button>
+
         <div class="collapse navbar-collapse" id="mainNav">
             <div class="navbar-nav me-auto">
                 <?php if (!Yii::$app->user->isGuest): ?>
@@ -32,6 +43,7 @@ $this->beginPage();
                     <?php endif; ?>
                 <?php endif; ?>
             </div>
+
             <div class="d-flex align-items-center gap-3">
                 <?php if (!Yii::$app->user->isGuest): ?>
                     <span class="text-white-50 small">
@@ -54,9 +66,10 @@ $this->beginPage();
     <?php foreach (Yii::$app->session->getAllFlashes() as $type => $message): ?>
         <div class="alert alert-<?= $type === 'error' ? 'danger' : $type ?> alert-dismissible fade show">
             <?= Html::encode($message) ?>
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрыть"></button>
         </div>
     <?php endforeach; ?>
+
     <?= $content ?>
 </main>
 

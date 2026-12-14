@@ -1,3 +1,4 @@
+
 <?php
 
 use yii\helpers\Html;
@@ -9,6 +10,7 @@ $this->title = 'Правила и инструкции';
 $categories = Category::find()->orderBy(['name' => SORT_ASC])->all();
 $isAdmin = !Yii::$app->user->isGuest && Yii::$app->user->identity->role === 'admin';
 ?>
+
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
         <h1 class="h2 mb-1">Правила и инструкции</h1>
@@ -44,21 +46,21 @@ $isAdmin = !Yii::$app->user->isGuest && Yii::$app->user->identity->role === 'adm
                     'action' => ['index'],
                     'options' => ['class' => 'row g-2 align-items-end'],
                 ]); ?>
-                    <div class="col-md-7">
-                        <?= $form->field($searchModel, 'title')->textInput([
-                            'placeholder' => 'Поиск по заголовку',
-                            'label' => false,
-                        ]) ?>
-                    </div>
-                    <div class="col-md-3">
-                        <?= $form->field($searchModel, 'category_id')->dropDownList(
-                            \yii\helpers\ArrayHelper::map($categories, 'id', 'name'),
-                            ['prompt' => 'Все категории', 'label' => false]
-                        ) ?>
-                    </div>
-                    <div class="col-md-2 d-grid">
-                        <?= Html::submitButton('Найти', ['class' => 'btn btn-primary']) ?>
-                    </div>
+                <div class="col-md-7">
+                    <?= $form->field($searchModel, 'title')->textInput([
+                        'placeholder' => 'Поиск по заголовку',
+                        'label' => false,
+                    ])->hint(false) ?>
+                </div>
+                <div class="col-md-3">
+                    <?= $form->field($searchModel, 'category_id')->dropDownList(
+                        \yii\helpers\ArrayHelper::map($categories, 'id', 'name'),
+                        ['prompt' => 'Все категории', 'label' => false]
+                    )->hint(false) ?>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <?= Html::submitButton('Найти', ['class' => 'btn btn-primary']) ?>
+                </div>
                 <?php ActiveForm::end(); ?>
                 <div class="mt-2">
                     <?= Html::a('Сбросить фильтры', ['index'], ['class' => 'small text-muted']) ?>
